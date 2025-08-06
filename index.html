@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub - Movie Streaming Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e50914;
+            --dark: #141414;
+            --dark-gray: #222;
+            --medium-gray: #555;
+            --light-gray: #aaa;
+            --white: #fff;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+            padding: 20px 50px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background-color: var(--dark);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--white);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            background-color: rgba(0,0,0,0.5);
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+            padding: 8px 15px 8px 40px;
+            color: var(--white);
+            font-size: 1rem;
+            width: 220px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            background-color: rgba(0,0,0,0.8);
+            outline: none;
+            width: 250px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--light-gray);
+        }
+
+        .user-profile {
+            width: 36px;
+            height: 36px;
+            border-radius: 4px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--light-gray);
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255,255,255,0.2);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        /* Content Sections */
+        .container {
+            padding: 0 50px;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex-grow: 1;
+            height: 2px;
+            background: linear-gradient(to right, var(--primary), transparent);
+        }
+
+        .movies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .movie-card {
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+            height: 320px;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .movie-card:hover img {
+            filter: brightness(0.5);
+        }
+
+        .movie-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            opacity: 1; /* Changed from 0 to 1 */
+            transition: var(--transition);
+            pointer-events: none; /* Prevents blocking play button */
+        }
+
+        .movie-card:hover .movie-info {
+            opacity: 1;
+        }
+
+        .movie-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .movie-info .rating {
+            color: gold;
+            font-size: 0.9rem;
+        }
+
+        .movie-info .genres {
+            display: flex;
+            gap: 8px;
+            margin: 8px 0;
+            flex-wrap: wrap;
+        }
+
+        .movie-info .genre {
+            background-color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--primary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: auto;
+        }
+
+        .movie-card:hover .play-btn {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            padding: 50px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            background-color: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid var(--medium-gray);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            header {
+                padding: 20px 30px;
+            }
+            
+            .hero {
+                padding: 0 30px;
+            }
+            
+            .container {
+                padding: 0 30px;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: stretch;
+                padding-top: 60px; /* Add top padding for fixed menu button */
+                position: relative;
+            }
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                left: auto;
+                margin: 0;
+                z-index: 1001;
+                background: none;
+                border: none;
+                color: var(--white);
+                font-size: 2rem;
+                cursor: pointer;
+            }
+            nav {
+                width: 100%;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                position: relative;
+            }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 60px;
+                right: 10px;
+                left: 10px;
+                background: var(--dark);
+                flex-direction: column;
+                gap: 20px;
+                z-index: 200;
+                padding: 20px 0;
+                border-radius: 8px;
+                box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+                align-items: stretch;
+            }
+            nav ul.show {
+                display: flex;
+            }
+            nav ul li {
+                width: 100%;
+                text-align: center;
+                padding: 10px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .movies-container {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+            
+            .movie-card {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 15px 10px;
+                height: auto;
+            }
+            .logo {
+                margin-bottom: 10px;
+                justify-content: center;
+            }
+            nav {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+            .nav-right {
+                width: 100%;
+                justify-content: center;
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+            .search-box {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .user-profile {
+                margin: 0 auto;
+            }
+            .menu-toggle {
+                position: static;
+                margin: 0 auto 10px auto;
+                display: block;
+            }
+            nav ul {
+                position: static;
+                width: 100%;
+                border-radius: 8px;
+                box-shadow: none;
+                padding: 10px 0;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">Movie<span>Hub</span></a>
+        <nav>
+            <button class="menu-toggle" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Movies</a></li>
+                <li><a href="#">TV Shows</a></li>
+                <li><a href="#">New</a></li>
+                <li><a href="#">My List</a></li>
+            </ul>
+        </nav>
+        <div class="nav-right">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search movies...">
+            </div>
+            <div class="user-profile">A</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;">
+        <div class="hero-content">
+            <h1>Trapped: The New Era of Action</h1>
+            <p>An emotional journey of a man seeking justice. SRK returns in a double role that will leave you spellbound. Watch the blockbuster of the year.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">
+                    <i class="fas fa-play"></i> Play Now
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-plus"></i> My List
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <div class="container">
+        <h2 class="section-title">Popular on MovieHub</h2>
+        <div class="movies-container">
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=400&q=80" alt="Jawan">
+                <div class="movie-info">
+                    <h3>Jawan</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.9</div>
+                    <div class="genres">
+                        <span class="genre">Action</span>
+                        <span class="genre">Thriller</span>
+                    </div>
+                </div>
+                <div class="play-btn"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Pathaan">
+                <div class="movie-info">
+                    <h3>Pathaan</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.5</div>
+                    <div class="genres">
+                        <span class="genre">Action</span>
+                        <span class="genre">Thriller</span>
+                    </div>
+                </div>
+                <div class="play-btn"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1468071174046-657d9d351a40?auto=format&fit=crop&w=400&q=80" alt="RRR">
+                <div class="movie-info">
+                    <h3>RRR</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+                    <div class="genres">
+                        <span class="genre">Action</span>
+                        <span class="genre">Drama</span>
+                    </div>
+                </div>
+                <div class="play-btn"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="KGF Chapter 2">
+                <div class="movie-info">
+                    <h3>KGF Chapter 2</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.7</div>
+                    <div class="genres">
+                        <span class="genre">Action</span>
+                        <span class="genre">Crime</span>
+                    </div>
+                </div>
+                <div class="play-btn"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="War">
+                <div class="movie-info">
+                    <h3>War</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.4</div>
+                    <div class="genres">
+                        <span class="genre">Action</span>
+                        <span class="genre">Thriller</span>
+                    </div>
+                </div>
+                <div class="play-btn"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="movie-card">
+                <img src="https://images.unsplash.com/photo-1509228468518-c5eeecbff44a?auto=format&fit=crop&w=400&q=80" alt="Animal">
+                <div class="movie-info">
+                    <h3>Animal</h3>
+                    <div class="rating"><i class="fas fa-star"></i> 4.4</div>
+                    <div class="genres">
+                        <span class="genre">Action</span>
+                        <span class="genre">Crime</span>
+                    </div>
+                </div>
+                <div class="play-btn"><i class="fas fa-play"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">New Releases</h2>
+        <div class="movies-container">
+            <!-- Movie cards will be generated here -->
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Top Rated Movies</h2>
+        <div class="movies-container">
+            <!-- Movie cards will be generated here -->
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Bollywood Classics</h2>
+        <div class="movies-container">
+            <!-- Movie cards will be generated here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>MovieHub</h3>
+                <p>Your ultimate destination for Bollywood entertainment. Watch the latest movies, TV shows, and exclusive content.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Movies</a></li>
+                    <li><a href="#">TV Shows</a></li>
+                    <li><a href="#">New Releases</a></li>
+                    <li><a href="#">My List</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#">Action</a></li>
+                    <li><a href="#">Comedy</a></li>
+                    <li><a href="#">Drama</a></li>
+                    <li><a href="#">Romance</a></li>
+                    <li><a href="#">Thriller</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Account</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; MovieHub Streaming Platform. All rights reserved. This is a demo website by Moses Olapade &copy;2025</p>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+<div id="video-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.85); z-index:2000; align-items:center; justify-content:center;">
+    <div style="position:relative; width:90vw; max-width:600px;">
+        <button id="close-modal" style="position:absolute; top:-40px; right:0; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;">&times;</button>
+        <iframe id="youtube-player" width="100%" height="340" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+</div>
+
+    <script>
+        // Sample movie data
+        const movies = [
+            { title: "Pathaan", year: 2023, rating: 4.5, genres: ["Action", "Thriller"] },
+            { title: "Brahmastra", year: 2022, rating: 4.2, genres: ["Fantasy", "Adventure"] },
+            { title: "RRR", year: 2022, rating: 4.8, genres: ["Action", "Drama"] },
+            { title: "Gangubai", year: 2022, rating: 4.3, genres: ["Biography", "Drama"] },
+            { title: "KGF Chapter 2", year: 2022, rating: 4.7, genres: ["Action", "Crime"] },
+            { title: "Dunki", year: 2023, rating: 4.6, genres: ["Comedy", "Drama"] },
+            { title: "Animal", year: 2023, rating: 4.4, genres: ["Action", "Crime"] },
+            { title: "Jawan", year: 2023, rating: 4.9, genres: ["Action", "Thriller"] },
+            { title: "Kabir Singh", year: 2019, rating: 3.9, genres: ["Drama", "Romance"] },
+            { title: "War", year: 2019, rating: 4.4, genres: ["Action", "Thriller"] },
+            { title: "Dangal", year: 2016, rating: 4.8, genres: ["Biography", "Drama"] },
+            { title: "Bajrangi Bhaijaan", year: 2015, rating: 4.7, genres: ["Drama", "Comedy"] }
+        ];
+
+        // Function to generate movie cards
+        function generateMovieCards() {
+            const containers = document.querySelectorAll('.movies-container');
+            
+            containers.forEach(container => {
+                // Clear existing content
+                container.innerHTML = '';
+                
+                // Shuffle movies for variety
+                const shuffledMovies = [...movies].sort(() => Math.random() - 0.5);
+                
+                // Add 6 movie cards to each section
+                shuffledMovies.slice(0, 6).forEach(movie => {
+                    const card = document.createElement('div');
+                    card.className = 'movie-card';
+                    
+                    // Use royalty-free images from Pexels for each genre (no placeholder, no unsplash)
+const genreImages = {
+    // Action
+    "Pathaan": "https://images.pexels.com/photos/799137/pexels-photo-799137.jpeg?auto=compress&w=400&h=600&fit=crop", // Action/Thriller
+    "RRR": "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&w=400&h=600&fit=crop", // Action/Drama
+    "KGF Chapter 2": "https://images.pexels.com/photos/1704120/pexels-photo-1704120.jpeg?auto=compress&w=400&h=600&fit=crop", // Action/Crime
+    "Animal": "https://images.pexels.com/photos/1704120/pexels-photo-1704120.jpeg?auto=compress&w=400&h=600&fit=crop", // Action/Crime
+    "Jawan": "https://images.pexels.com/photos/799137/pexels-photo-799137.jpeg?auto=compress&w=400&h=600&fit=crop", // Action/Thriller
+    "War": "https://images.pexels.com/photos/799137/pexels-photo-799137.jpeg?auto=compress&w=400&h=600&fit=crop", // Action/Thriller
+
+    // Fantasy/Adventure
+    "Brahmastra": "https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg?auto=compress&w=400&h=600&fit=crop", // Fantasy/Adventure
+
+    // Biography/Drama
+    "Gangubai": "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&w=400&h=600&fit=crop", // Biography/Drama
+    "Dangal": "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&w=400&h=600&fit=crop", // Biography/Drama
+
+    // Comedy/Drama
+    "Dunki": "https://images.pexels.com/photos/713149/pexels-photo-713149.jpeg?auto=compress&w=400&h=600&fit=crop", // Comedy/Drama
+    "Bajrangi Bhaijaan": "https://images.pexels.com/photos/713149/pexels-photo-713149.jpeg?auto=compress&w=400&h=600&fit=crop", // Drama/Comedy
+
+    // Drama/Romance
+    "Kabir Singh": "https://images.pexels.com/photos/3650456/pexels-photo-3650456.jpeg?auto=compress&w=400&h=600&fit=crop" // Drama/Romance
+};
+
+const imgUrl = genreImages[movie.title] || "https://images.pexels.com/photos/799137/pexels-photo-799137.jpeg?auto=compress&w=400&h=600&fit=crop";
+
+                    card.innerHTML = `
+    <img src="${imgUrl}" alt="${movie.title}">
+    <div class="movie-info">
+        <h3>${movie.title}</h3>
+        <div class="rating">
+            <i class="fas fa-star"></i> ${movie.rating}
+        </div>
+        <div class="genres">
+            ${movie.genres.map(genre => `<span class="genre">${genre}</span>`).join('')}
+        </div>
+    </div>
+    <div class="play-btn">
+        <i class="fas fa-play"></i>
+    </div>
+`;
+                    
+                    container.appendChild(card);
+                });
+            });
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                alert(`Searching for: "${searchInput.value}"`);
+                searchInput.value = '';
+            }
+        });
+
+        // Initialize movie cards
+        document.addEventListener('DOMContentLoaded', () => {
+            generateMovieCards();
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.querySelector('.menu-toggle');
+    const navUl = document.querySelector('nav ul');
+    menuBtn.addEventListener('click', function() {
+        navUl.classList.toggle('show');
+    });
+    // Optional: Hide menu when clicking a link (for better UX)
+    navUl.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => navUl.classList.remove('show'));
+    });
+});
+
+// Example YouTube video IDs for each movie
+const movieVideos = {
+    "Jawan": "COv52QyCTzs",
+    "Pathaan": "vqu4z34wENw",
+    "RRR": "NgBoMJy386M",
+    "KGF Chapter 2": "JKa05nyUmuQ",
+    "War": "6ZfuNTqbHE8",
+    "Animal": "G2b5tF6rEqI"
+};
+
+// Play button event
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.play-btn') || e.target.closest('.btn.btn-primary')) {
+        // Use only the requested YouTube video link for all play buttons
+        const videoId = "nDCt6fUE9-o";
+        document.getElementById('youtube-player').src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+        document.getElementById('video-modal').style.display = 'flex';
+    }
+});
+
+// Close modal event
+document.getElementById('close-modal').onclick = function() {
+    document.getElementById('video-modal').style.display = 'none';
+    document.getElementById('youtube-player').src = "";
+};
+
+// Optional: close modal when clicking outside the video
+document.getElementById('video-modal').onclick = function(e) {
+    if (e.target === this) {
+        this.style.display = 'none';
+        document.getElementById('youtube-player').src = "";
+    }
+};
+    </script>
+</body>
+</html>
